@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Вариант 13 — Каталог отчётов МКС</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        max-width: 720px;
+        margin: 24px auto;
+        padding: 0 16px;
+      }
+      input {
+        width: 100%;
+        padding: 10px;
+        font-size: 15px;
+        box-sizing: border-box;
+        margin-bottom: 12px;
+      }
+      .status {
+        margin-bottom: 12px;
+        color: #555;
+      }
+      .error {
+        color: #c0392b;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+        gap: 12px;
+      }
+      .card {
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        padding: 12px;
+        overflow-wrap: anywhere;
+      }
+      .card .meta {
+        margin-top: 6px;
+        font-size: 14px;
+        color: #555;
+      }
+      .pager {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 16px;
+      }
+      button {
+        padding: 6px 12px;
+        cursor: pointer;
+      }
+      button:disabled {
+        cursor: not-allowed;
+        opacity: 0.6;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Отчёты МКС</h1>
+    <input id="searchInput" type="search" placeholder="Поиск отчётов (например, station)..." />
+    <div id="status" class="status">Загрузка...</div>
+    <div id="grid" class="grid"></div>
+
+    <div class="pager">
+      <button id="prevBtn" type="button" disabled>Назад</button>
+      <span id="pageInfo">Страница 1</span>
+      <button id="nextBtn" type="button" disabled>Вперед</button>
+    </div>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
