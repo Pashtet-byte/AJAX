@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Посты пользователя №3</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 0 15px;
+            background: #f5f6fa;
+            color: #222;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .profile,
+        .form-container,
+        .post {
+            background: white;
+            padding: 18px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+        }
+
+        .profile {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        input {
+            width: 100%;
+            padding: 11px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            padding: 9px 14px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            color: white;
+            background: #2867d8;
+            margin: 4px 3px 4px 0;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .delete-btn {
+            background: #d93636;
+        }
+
+        .status {
+            margin: 12px 0;
+            padding: 10px;
+            border-radius: 6px;
+            background: #e8eefb;
+        }
+
+        .error {
+            color: #b42318;
+            background: #fee4e2;
+        }
+
+        .post h3 {
+            margin-top: 0;
+        }
+
+        .post p {
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Посты пользователя №3</h1>
+
+    <section class="profile">
+        <div>
+            <h2>Профиль пользователя</h2>
+            <p id="profile">Загрузка профиля...</p>
+        </div>
+
+        <button id="reloadProfile">Повторить загрузку</button>
+    </section>
+
+    <section class="form-container">
+        <h2>Добавить новый пост</h2>
+
+        <form id="postForm">
+            <input
+                type="text"
+                id="postTitle"
+                placeholder="Введите заголовок поста"
+                required
+            >
+
+            <button type="submit" id="submitBtn">
+                Добавить пост
+            </button>
+        </form>
+    </section>
+
+    <div id="status" class="status">
+        Загрузка данных...
+    </div>
+
+    <h2>Список постов</h2>
+
+    <div id="posts">
+        Загрузка постов...
+    </div>
+
+    <script src="app.js"></script>
+
+</body>
+</html>
