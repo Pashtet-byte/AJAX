@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Билет №13</title>
+<style>
+  :root { --bg:#f5f6fa; --fg:#1d2433; --card:#fff; --line:#d9dde8; --accent:#3b5bdb; --err:#c92a2a; --ok:#2b8a3e; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#161a24; --fg:#e6e9f2; --card:#202636; --line:#343c52; --accent:#8da2ff; --err:#ff8787; --ok:#69db7c; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, sans-serif; background:var(--bg); color:var(--fg); line-height:1.5; }
+  main { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1, h2 { margin: 24px 0 12px; }
+  section { margin-bottom: 40px; }
+  #anime-list { display:grid; grid-template-columns: repeat(auto-fill, minmax(260px,1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px; }
+  .card img { width:100%; height:240px; object-fit:cover; border-radius:6px; background:var(--line); }
+  .card h3 { font-size:1rem; margin:8px 0 4px; }
+  .card p { margin:0; font-size:.9rem; opacity:.8; }
+  .pager { display:flex; gap:12px; align-items:center; margin-top:16px; }
+  button { font:inherit; padding:8px 16px; border:0; border-radius:6px; background:var(--accent); color:#fff; cursor:pointer; }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  button:focus-visible, input:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  form { display:grid; gap:12px; max-width:380px; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px; }
+  label { display:grid; gap:4px; font-size:.9rem; }
+  input { font:inherit; padding:8px; border:1px solid var(--line); border-radius:6px; background:var(--bg); color:var(--fg); }
+  .msg { margin-top:12px; }
+  .error { color:var(--err); }
+  .ok { color:var(--ok); }
+  .msg button { margin-left:8px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Билет №13</h1>
+
+  <section>
+    <h2>1. Каталог аниме</h2>
+    <div id="anime-list" aria-live="polite"></div>
+    <div class="pager">
+      <button id="prev" disabled>Назад</button>
+      <span id="page-info"></span>
+      <button id="next" disabled>Вперёд</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. Создание пользователя</h2>
+    <form id="user-form">
+      <label>Имя <input name="firstName" required></label>
+      <label>Фамилия <input name="lastName" required></label>
+      <label>Возраст <input name="age" type="number" min="1" max="120" required></label>
+      <button type="submit">Создать</button>
+    </form>
+    <p id="status" class="msg" role="status"></p>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
