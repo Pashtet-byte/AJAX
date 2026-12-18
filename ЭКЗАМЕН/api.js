@@ -1,5 +1,5 @@
 // api.js — слой работы с сетью (экспортируемые функции)
-const JIKAN = 'https://api.jikan.moe/v4/anime';
+const JIKAN = 'https://api.jikan.moe/v4/anime?limit=6&page=';
 const DUMMY = 'https://dummyjson.com/users/add';
 
 async function request(url, options = {}) {
